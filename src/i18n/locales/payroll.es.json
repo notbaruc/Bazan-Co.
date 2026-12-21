@@ -1,0 +1,19 @@
+{
+  "notice": "Simulación · Datos ficticios · Sin transferencias",
+  "title": "Cierre semanal",
+  "close": "Cerrar simulación",
+  "reset": "Reiniciar",
+  "record": "Registro",
+  "pending": "Pendiente",
+  "changed": "Bono corregido",
+  "outdated": "Requiere recálculo",
+  "ready": "Listo para registrar",
+  "paid": "Pago registrado",
+  "actions": ["Corregir bono de A", "Revisar pendientes", "Recalcular semana", "Volver a simular"],
+  "notes": [
+    "La nómina ya está calculada. Corrige el bono de A para ver cómo afecta al cierre de la semana.",
+    "El bono de A cambió después del cálculo. Revisa los pendientes para comparar los importes actuales con los guardados.",
+    "El importe de A ya no coincide y queda fuera de la lista. B puede continuar y C conserva su pago registrado.",
+    "A vuelve a estar listo junto con B. El recálculo dejó intacto el pago registrado de C."
+  ]
+}

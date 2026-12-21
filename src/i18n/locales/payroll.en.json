@@ -1,0 +1,19 @@
+{
+  "notice": "Simulation · Sample data · No transfers",
+  "title": "Weekly payroll review",
+  "close": "Close simulation",
+  "reset": "Reset",
+  "record": "Record",
+  "pending": "Pending",
+  "changed": "Bonus corrected",
+  "outdated": "Needs recalculation",
+  "ready": "Ready to record",
+  "paid": "Payment recorded",
+  "actions": ["Correct A’s bonus", "Review records", "Recalculate payroll", "Run again"],
+  "notes": [
+    "Payroll has already been calculated. Correct the bonus for record A to see how it affects the weekly review.",
+    "The bonus for A changed after payroll was calculated. Review pending records to compare current and saved amounts.",
+    "The amounts for A no longer match, so the system sets A aside. B can proceed and C stays marked as paid.",
+    "A and B are now both ready. Recalculating payroll left the payment recorded for C intact."
+  ]
+}

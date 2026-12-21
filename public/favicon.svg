@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#0A0E17"/><rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="#D9B45A" stroke-width="3"/><text x="27" y="44" font-family="Georgia,serif" font-size="38" fill="#F4F1EA" text-anchor="middle">B</text><text x="44" y="48" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#D9B45A" text-anchor="middle">&amp;</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="BAZA.">
+  <rect width="16" height="16" rx="2" fill="#101010"/>
+  <path fill="#fff" fill-rule="evenodd" d="M2 3h5c1.8 0 2.85 1 2.85 2.55 0 1.1-.5 1.88-1.45 2.25C9.48 8.14 10 8.95 10 10.2 10 12 8.85 13 6.9 13H2ZM5 5v2h1.2c1.45 0 1.45-2 0-2ZM5 9v2h1.35c1.5 0 1.5-2 0-2Z"/>
+  <rect x="11" y="10" width="3" height="3" fill="#FF5024"/>
+</svg>

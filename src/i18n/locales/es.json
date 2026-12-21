@@ -1,11 +1,10 @@
 {
   "meta": {
-    "title": "Bazan & Co. — Ingeniería Web Premium | Desarrollo, SEO Técnico y Landing Pages",
-    "description": "Bazan & Co. es una firma de ingeniería web en Chihuahua, México (servicio remoto global). Diseñamos sitios rápidos (<2s), bilingües y orientados a la conversión para negocios locales y PYMEs."
+    "title": "Software a medida en Chihuahua | BAZA.",
+    "description": "Ingeniería de software y consultoría tecnológica en Chihuahua. Sistemas empresariales a medida, aplicaciones web y automatización de procesos."
   },
   "whatsapp": {
-    "url": "https://wa.me/5216143436765?text=Hola%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20profesional.%20%C2%BFPodemos%20agendar%20una%20consulta%3F",
-    "fabAria": "Contactar a Bazan & Co. por WhatsApp"
+    "url": "https://wa.me/5216143436765?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20de%20software."
   },
   "nav": {
     "skipToContent": "Saltar al contenido principal",
@@ -16,123 +15,14 @@
     "ctaDesktop": "Agenda una consulta",
     "ctaMobile": "Agenda una consulta",
     "items": {
-      "problema": "El Problema",
+      "problema": "Soluciones",
       "servicios": "Servicios",
-      "proceso": "Proceso",
+      "proceso": "Método",
       "portafolio": "Portafolio",
       "porQue": "Por qué nosotros",
       "faq": "FAQ",
       "contacto": "Contacto"
     }
-  },
-  "hero": {
-    "badge": "Ingeniería Web · Chihuahua, México",
-    "line1Words": ["No", "construimos", "páginas", "web."],
-    "line2Words": ["Diseñamos", "máquinas", "de", "conversión."],
-    "subtitle": "Somos una firma de ingeniería de software en Chihuahua, México (con servicio remoto global) especializada en crear experiencias digitales rápidas, bilingües y orientadas a resultados para negocios locales y PYMEs. Tu sitio web no es un gasto — es tu activo digital más rentable.",
-    "ctaPrimary": "Escríbenos por WhatsApp",
-    "ctaSecondary": "Agenda una consulta",
-    "microcopy": "Atención directa del ingeniero a cargo · Sin intermediarios · Diagnóstico inicial sin costo",
-    "statsAria": "Indicadores técnicos verificables",
-    "stats": [
-      {
-        "displayValue": "<2s",
-        "numericTarget": 2,
-        "prefix": "<",
-        "suffix": "s",
-        "label": "Objetivo de carga móvil (LCP)"
-      },
-      {
-        "displayValue": "95+",
-        "numericTarget": 95,
-        "prefix": "",
-        "suffix": "+",
-        "label": "Estándar Lighthouse Móvil"
-      },
-      {
-        "displayValue": "100%",
-        "numericTarget": 100,
-        "prefix": "",
-        "suffix": "%",
-        "label": "Sitios Bilingües ES/EN"
-      },
-      {
-        "displayValue": "1:1",
-        "prefix": "",
-        "suffix": "",
-        "label": "Trato directo"
-      }
-    ]
-  },
-  "trustBar": {
-    "ariaLabel": "Barra de confianza y credenciales",
-    "items": [
-      "Ingeniería en Desarrollo de Software",
-      "Inglés avanzado",
-      "Carga objetivo <2s",
-      "Arquitectura 100% a medida",
-      "Chihuahua, México · Servicio remoto global"
-    ]
-  },
-  "problemSolution": {
-    "eyebrow": "Problema / Solución",
-    "headingPart1": "Tu negocio es excelente.",
-    "headingHighlight": "Tu sitio web debe demostrarlo en segundos.",
-    "subtitle": "La mayoría de los dueños de negocios locales pierden clientes todos los días por tener un sitio lento o confuso. Nosotros reemplazamos la improvisación con ingeniería de software.",
-    "problemBadge": "Lo habitual en el mercado",
-    "problemTitle": "Por qué las páginas convencionales no generan clientes",
-    "problems": [
-      "Plantillas genéricas y pesadas que tardan más de 5 segundos en abrir desde el celular, haciendo que el visitante cierre la pestaña.",
-      "Diseño improvisado que no transmite la seriedad ni la calidad real de tu negocio frente a tus competidores.",
-      "Invisibilidad en Google por falta de estructura semántica, metadatos técnicos y optimización local.",
-      "Páginas informativas sin un embudo claro: el visitante entra, no entiende cómo cotizar rápido y nunca te escribe."
-    ],
-    "solutionBadge": "El Estándar Bazan & Co.",
-    "solutionTitle": "Ingeniería de software aplicada a tu conversión comercial",
-    "solutions": [
-      "Ingeniería de rendimiento extremo (<2 segundos de carga objetivo) para retener a cada prospecto desde el primer clic.",
-      "Diseño oscuro, sobrio y de autoridad que posiciona a tu empresa como líder confiable en su sector.",
-      "SEO técnico de raíz (Schema.org, Core Web Vitals, Search Console) para captar demanda activa en tu ciudad o mercado.",
-      "Arquitectura enfocada en un único objetivo comercial: que te contacten por WhatsApp o agenden una consulta."
-    ]
-  },
-  "services": {
-    "eyebrow": "Servicios",
-    "headingPart1": "Soluciones que impulsan",
-    "headingHighlight": "tu crecimiento digital.",
-    "subtitle": "Cada servicio está diseñado con un enfoque de ingeniería: medible, escalable y orientado al retorno de inversión de tu negocio.",
-    "items": [
-      {
-        "title": "Diseño Web Premium",
-        "description": "Sitios construidos con código limpio, diseño a medida y una obsesión por la velocidad de carga. Cada píxel tiene un propósito de conversión y autoridad de marca.",
-        "features": [
-          "Diseño 100% responsivo y mobile-first",
-          "Carga ultra-rápida (<2s) en redes móviles",
-          "Arquitectura escalable sin plantillas genéricas",
-          "Capacidad bilingüe ES/EN real"
-        ]
-      },
-      {
-        "title": "Optimización SEO",
-        "description": "Posicionamiento técnico que pone a tu negocio frente a quienes realmente te buscan en Google. Estructura semántica, metadatos optimizados y velocidad verificable.",
-        "features": [
-          "SEO técnico on-page y jerarquía semántica",
-          "Core Web Vitals óptimos (LCP, CLS, INP)",
-          "Datos estructurados Schema.org (JSON-LD)",
-          "Indexación estratégica en Google Search Console"
-        ]
-      },
-      {
-        "title": "Landing Pages de Alta Conversión",
-        "description": "Páginas de aterrizaje diseñadas para un solo objetivo: convertir visitantes en clientes. Copy persuasivo, diseño centrado en la acción y contacto directo.",
-        "features": [
-          "Copy persuasivo orientado a acción en ES/EN",
-          "Integración directa con WhatsApp y formulario",
-          "Fricción cero para maximizar solicitudes de cotización",
-          "Medición de eventos clave con Google Analytics 4"
-        ]
-      }
-    ]
   },
   "marquee": {
     "ariaLabel": "Tecnologías y estándares de ingeniería que utilizamos",
@@ -150,47 +40,23 @@
       "Netlify Edge CDN"
     ]
   },
-  "process": {
-    "eyebrow": "Proceso de Ingeniería",
-    "headingPart1": "De la idea al lanzamiento,",
-    "headingHighlight": "sin sorpresas.",
-    "subtitle": "Un método claro en cuatro etapas donde siempre tienes visibilidad directa del avance de tu proyecto.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Diagnóstico",
-        "description": "Analizamos tu negocio, tus clientes potenciales y tu competencia. Definimos qué objetivo comercial debe cumplir el sitio y cómo mediremos su éxito."
-      },
-      {
-        "number": "02",
-        "title": "Diseño",
-        "description": "Estructuramos la arquitectura de conversión, los mensajes clave y el diseño visual a medida. Revisas y apruebas la propuesta antes de programar."
-      },
-      {
-        "number": "03",
-        "title": "Desarrollo",
-        "description": "Construimos tu sitio con código limpio, SEO técnico on-page, optimización de imágenes WebP y pruebas rigurosas de velocidad (<2s) en móvil."
-      },
-      {
-        "number": "04",
-        "title": "Lanzamiento",
-        "description": "Desplegamos en producción con certificado SSL, Google Analytics 4, Search Console y canales de WhatsApp y formulario verificados."
-      }
-    ]
-  },
   "portfolio": {
+    "demo": {
+      "open": "Probar simulación",
+      "loading": "Cargando…",
+      "retry": "Error al cargar. Reintentar"
+    },
     "eyebrow": "Portafolio",
     "headingPart1": "Proyectos que hablan",
     "headingHighlight": "por sí mismos.",
-    "subtitle": "Cada proyecto refleja nuestra obsesión por el detalle, el rendimiento móvil y la experiencia de usuario orientada a conversión.",
+    "subtitle": "Desde la primera cotización hasta el cierre de nómina, diseñamos software para procesos concretos.",
     "labels": {
       "problem": "Problema",
       "solution": "Solución",
       "stack": "Stack Técnico",
       "stackAriaPrefix": "Stack de",
       "visitSite": "Ver proyecto en vivo",
-      "pendingCapture": "[PENDIENTE USUARIO: Captura oficial de GECH]",
-      "pendingUrl": "[PENDIENTE USUARIO: Enlace público de GECH]"
+      "outcome": "Resultado"
     },
     "projects": [
       {
@@ -202,101 +68,97 @@
         "url": "https://soldadurasequipos.netlify.app/",
         "problem": "Empresa comercializadora de consumibles, gases industriales y servicio técnico para soldadura que requería presencia digital propia para exhibir su catálogo y captar cotizaciones de talleres.",
         "solution": "Landing page de carga rápida con presentación clara de líneas de producto, sección de mantenimiento de equipos, mapa de ubicación y botón de contacto directo vía WhatsApp.",
-        "stack": ["HTML5", "Tailwind CSS", "JavaScript", "Diseño Responsivo", "SEO Local"]
+        "stack": [
+          "HTML5",
+          "Tailwind CSS",
+          "JavaScript",
+          "Diseño Responsivo",
+          "SEO Local"
+        ],
+        "outcome": "El visitante puede consultar las líneas de producto y pedir una cotización por WhatsApp."
+      },
+      {
+        "id": "nomina-semanal",
+        "title": "Control de nómina semanal",
+        "category": "Software a medida · Recursos humanos",
+        "diagram": {
+          "title": "Cierre semanal",
+          "caption": "Esquema del proceso · Datos ficticios",
+          "rows": [
+            [
+              "Bono corregido",
+              "Recalcular"
+            ],
+            [
+              "Sin cambios",
+              "Continuar"
+            ],
+            [
+              "Pago registrado",
+              "Conservar"
+            ]
+          ]
+        },
+        "url": "#contacto",
+        "cta": "Hablemos de tu proceso",
+        "problem": "Al cerrar la semana, ¿cómo saber qué cálculos quedaron desactualizados tras una corrección de última hora?",
+        "solution": "Desarrollamos una herramienta en Python que calcula la nómina con las asistencias, horas extra, bonos y deducciones de Excel. Antes de registrar un pago, vuelve a calcular y compara los importes con los guardados. Si difieren, deja ese registro fuera de la lista hasta recalcular la semana.",
+        "stack": [
+          "Python",
+          "openpyxl",
+          "Excel",
+          "Google Colab",
+          "Google Drive"
+        ],
+        "outcome": "Si cambia un bono después del cálculo, el sistema señala qué registro hay que recalcular. El equipo puede continuar con los demás sin alterar los pagos ya registrados."
       },
       {
         "id": "ries-chihuahua",
         "title": "RIES Chihuahua",
         "category": "Sitio Corporativo B2B · Industria y Maquila",
         "image": "/img/RIES.webp",
-        "imageAlt": "Logotipo industrial de RIES Chihuahua con emblema de soldador especializado para el sector maquilador",
+        "imageAlt": "Inicio del sitio de RIES Chihuahua con su oferta industrial y acceso a cotizaciones",
         "url": "https://rieschihuahua.com/",
         "problem": "Proveedor de suministros y equipos de soldadura enfocado en el sector maquilador de Chihuahua que necesitaba proyectar solidez corporativa B2B y facilitar el contacto de compradores industriales.",
         "solution": "Sitio web especializado con enfoque en atención a industria maquiladora, presentación de capacidades de suministro técnico y canal directo de atención comercial.",
-        "stack": ["HTML5", "Tailwind CSS", "JavaScript", "Diseño Responsivo", "SEO Técnico"]
+        "stack": [
+          "HTML5",
+          "Tailwind CSS",
+          "JavaScript",
+          "Diseño Responsivo",
+          "SEO Técnico"
+        ],
+        "outcome": "El comprador industrial puede revisar la oferta de suministro y contactar al área comercial."
       },
       {
         "id": "gech",
         "title": "GECH",
-        "category": "Gases Y Electrodos de Chihuahua · Sitio Corporativo B2B",
+        "category": "Sitio corporativo · Gases y Electrodos de Chihuahua",
         "image": "/img/GECH.webp",
-        "imageAlt": "Captura del sitio de GECH desarrollado por Bazan & Co.",
+        "imageAlt": "Captura del sitio de GECH desarrollado por BAZA.",
         "url": "https://gechmexico.com/",
         "problem": "Organización en Chihuahua que requería estructurar y modernizar su presencia digital con una plataforma rápida, accesible en dispositivos móviles y orientada a la generación de confianza.",
         "solution": "Desarrollo de interfaz web a medida con arquitectura limpia, navegación clara por servicios, optimización para buscadores y puntos de contacto directo.",
-        "stack": ["HTML5 / Tailwind CSS", "JavaScript", "Diseño Responsivo", "SEO Técnico"]
+        "stack": [
+          "HTML5 / Tailwind CSS",
+          "JavaScript",
+          "Diseño Responsivo",
+          "SEO Técnico"
+        ],
+        "outcome": "El cliente puede pasar de la consulta de un servicio al contacto directo desde su móvil."
       }
     ]
-  },
-  "whyUs": {
-    "eyebrow": "Diferenciadores",
-    "headingPart1": "¿Por qué elegir",
-    "headingHighlight": "Bazan & Co.?",
-    "paragraph1": "En Bazan & Co. aplicamos estándares de ingeniería de software de primer nivel. No somos una agencia masiva que recicla plantillas lentas; construimos activos digitales a la medida diseñados para generar confianza, autoridad y contactos comerciales.",
-    "paragraph2": "Nuestro dominio de Inglés avanzado (iTEP Academic Plus) y formación en Ingeniería en Desarrollo de Software en la UTCH BIS garantizan una ejecución impecable tanto en código como en comunicación comercial bilingüe.",
-    "pillars": [
-      {
-        "title": "Velocidad Extrema (<2s)",
-        "description": "Sitios diseñados para cargar en menos de 2 segundos en redes móviles. Rendimiento técnico real que mejora tu SEO y retiene a tus prospectos."
-      },
-      {
-        "title": "Respaldo Académico e Ingeniería",
-        "description": "Formación en Ingeniería en Desarrollo de Software por la Universidad Tecnológica de Chihuahua (UTCH BIS). Arquitectura limpia, sin deuda técnica."
-      },
-      {
-        "title": "Alcance Bilingüe Internacional",
-        "description": "Inglés avanzado (iTEP Academic Plus) para construir sitios 100% bilingües (ES/EN) con redacción natural que abre puertas a clientes en México y EE. UU."
-      },
-      {
-        "title": "Trato Directo 1:1 sin Intermediarios",
-        "description": "Comunicación directa con el ingeniero responsable de tu proyecto. Sin vendedores comisionistas, sin tickets perdidos y con resultados medibles."
-      }
-    ]
-  },
-  "faq": {
-    "eyebrow": "Preguntas Frecuentes",
-    "headingPart1": "Resolvemos tus dudas",
-    "headingHighlight": "antes de empezar.",
-    "items": [
-      {
-        "question": "¿Cuánto cuesta desarrollar un sitio web o landing page?",
-        "answer": "La inversión depende del alcance del proyecto (landing page de conversión, sitio corporativo multipágina o integración bilingüe ES/EN). Tras una breve llamada de diagnóstico sin costo, entregamos una propuesta cerrada por escrito sin cargos ocultos."
-      },
-      {
-        "question": "¿En cuánto tiempo estará listo mi sitio web?",
-        "answer": "Trabajamos por hitos semanales claros (Diagnóstico, Diseño, Desarrollo y Lanzamiento) para que puedas revisar avances reales desde la primera semana. El tiempo total depende del alcance y la complejidad del proyecto, pero típicamente un sitio corporativo completo se entrega en 7 a 14 días hábiles."
-      },
-      {
-        "question": "¿Trabajan solo en Chihuahua o atienden a negocios de otras ciudades y países?",
-        "answer": "Nuestra firma está en Chihuahua, México, y trabajamos de forma remota con empresas de todo México, Estados Unidos y Latinoamérica, tanto en español como en inglés."
-      },
-      {
-        "question": "¿Qué diferencia hay entre Bazan & Co. y una agencia tradicional con WordPress/Wix?",
-        "answer": "Los constructores visuales genéricos generan código pesado que tarda en cargar y limita tu crecimiento. Nosotros desarrollamos con ingeniería de software moderna logrando cargas menores a 2 segundos, seguridad superior y diseño 100% enfocado en que tus visitantes te contacten."
-      },
-      {
-        "question": "¿Ofrecen mantenimiento o actualizaciones después del lanzamiento?",
-        "answer": "Tu sitio queda completamente funcional, documentado y con Google Analytics 4 y Search Console activos. Además, contamos con acompañamiento técnico directo cuando tu negocio requiera nuevas secciones o ajustes."
-      }
-    ]
-  },
-  "finalCta": {
-    "headingPart1": "¿Listo para transformar tu presencia digital en una",
-    "headingHighlight": "máquina de conversión?",
-    "subtitle": "Agenda una consulta técnica sin costo o escríbenos directamente por WhatsApp. Analizamos tu situación actual y diseñamos una estrategia web enfocada en resultados reales.",
-    "ctaPrimary": "Iniciar Conversación por WhatsApp",
-    "ctaSecondary": "Solicitar Propuesta por Formulario"
   },
   "contact": {
     "eyebrow": "Contacto Directo",
     "headingPart1": "Hablemos de tu",
     "headingHighlight": "próximo proyecto.",
-    "subtitle": "Cada proyecto comienza con una conversación clara. Escríbenos por WhatsApp para atención inmediata o completa el formulario y te enviaremos una propuesta técnica a la medida — sin compromisos ni letra pequeña.",
+    "subtitle": "Cuéntanos cómo funciona hoy tu proceso y qué te gustaría cambiar. Puedes empezar por correo, WhatsApp o el formulario.",
     "channels": {
       "whatsappTitle": "WhatsApp Directo",
       "whatsappNumber": "+52 1 614 343 6765",
       "emailTitle": "Email",
-      "emailAddress": "barucbazan7@gmail.com",
+      "emailAddress": "bbazasoftware@gmail.com",
       "locationTitle": "Ubicación",
       "locationText": "Chihuahua, México — Servicio remoto a nivel global"
     },
@@ -309,10 +171,10 @@
       "serviceLabel": "Servicio de interés",
       "servicePlaceholder": "Selecciona un servicio",
       "services": {
-        "webDesign": "Diseño Web Premium",
-        "seo": "Optimización SEO",
-        "landing": "Landing Page de Alta Conversión",
-        "other": "Otro / Diagnóstico General"
+        "webDesign": "Software a medida",
+        "seo": "Automatización e integraciones",
+        "landing": "Experiencias web",
+        "other": "Consultoría tecnológica"
       },
       "messageLabel": "Mensaje o detalles del proyecto",
       "messagePlaceholder": "Cuéntanos a qué se dedica tu negocio y qué objetivo buscas...",
@@ -320,9 +182,9 @@
       "submitSending": "Enviando solicitud...",
       "privacyPrefix": "Al enviar este formulario aceptas nuestro",
       "privacyLink": "Aviso de Privacidad",
-      "privacySuffix": ". Respuesta en menos de 24 horas.",
+      "privacySuffix": ".",
       "successTitle": "¡Solicitud recibida con éxito!",
-      "successText": "Revisaremos los detalles de tu proyecto y te responderemos en menos de 24 horas hábiles.",
+      "successText": "Revisaremos tu mensaje y te responderemos por correo.",
       "sendAnother": "Enviar otro mensaje",
       "errorBanner": "Ocurrió un inconveniente al enviar el formulario. Por favor intenta de nuevo o escríbenos directamente por WhatsApp.",
       "errors": {
@@ -337,27 +199,124 @@
     "navAria": "Enlaces legales y de navegación del pie de página",
     "privacyLink": "Aviso de Privacidad",
     "cookiesLink": "Cookies",
-    "copyright": "© 2026 Bazan & Co. Todos los derechos reservados."
+    "copyright": "© 2026 BAZA. Todos los derechos reservados."
   },
   "cookieBanner": {
     "ariaLabel": "Preferencias de privacidad y cookies",
-    "textPrefix": "Utilizamos cookies de analítica (Google Analytics 4) para medir y mejorar el rendimiento de nuestro sitio. Puedes consultar nuestro",
+    "title": "Cookies",
+    "textPrefix": "¿Nos permites usar cookies para medir las visitas al sitio?",
     "privacyLink": "Aviso de Privacidad",
-    "accept": "Aceptar y cerrar",
+    "accept": "Aceptar",
     "reject": "Solo esenciales"
   },
   "privacyModal": {
     "title": "Aviso de Privacidad",
     "closeAria": "Cerrar aviso de privacidad",
-    "controllerLabel": "Responsable:",
-    "controllerText": "Bazan & Co. (Chihuahua, Chihuahua, México · Correo de contacto:",
-    "section1Title": "1. Formulario de Contacto (Netlify Forms):",
+    "controllerLabel": "Responsable",
+    "controllerText": "BAZA. · Chihuahua, Chihuahua, México",
+    "section1Title": "Formulario de Contacto (Netlify Forms)",
     "section1Text": "Los datos que nos proporcionas voluntariamente en el formulario de contacto (nombre, correo electrónico, servicio de interés y mensaje) se procesan a través de Netlify Forms con la única finalidad de responder a tu solicitud de consulta técnica o cotización. No vendemos ni cedemos tus datos a terceros.",
-    "section2Title": "2. Analítica Web (Google Analytics 4):",
+    "section2Title": "Analítica Web (Google Analytics 4)",
     "section2Text": "Utilizamos Google Analytics 4 (ID: G-CN941SX6Q7) para recopilar estadísticas agregadas y anónimas de navegación y eventos de interacción (clics en botones de contacto, envío de formulario y selección de idioma) únicamente para mejorar el desempeño del sitio. Puedes aceptar o rechazar las cookies analíticas en cualquier momento desde el banner de cookies.",
-    "section3Title": "3. Contacto vía WhatsApp:",
+    "section3Title": "Contacto vía WhatsApp",
     "section3Text": "Al hacer clic en los enlaces hacia WhatsApp (wa.me), la comunicación se realiza directamente en la plataforma externa de WhatsApp bajo sus propias políticas de privacidad y cifrado.",
-    "section4Title": "4. Derechos ARCO:",
+    "section4Title": "Derechos ARCO",
     "section4Text": "Puedes solicitar el acceso, rectificación, cancelación u oposición sobre tus datos personales enviando un correo a"
+  },
+  "studio": {
+    "head": "Ingeniería de software",
+    "em": "a tu medida.",
+    "intro": "Seguimos el recorrido de un pedido, una cotización o una tarea dentro de tu empresa. Después construimos las herramientas que conectan cada paso.",
+    "cta": "Hablemos de tu proyecto",
+    "explore": "Explorar soluciones",
+    "remote": "Consultoría remota · ES / EN",
+    "layers": [
+      "INTERFAZ",
+      "LÓGICA",
+      "DATOS"
+    ],
+    "fig": "Arquitectura de un sistema a medida",
+    "servicesHeading": "¿Qué construimos",
+    "servicesHeadingHighlight": "contigo?",
+    "services": [
+      [
+        "Software a medida",
+        "Aplicaciones web y sistemas de gestión interna que siguen tus reglas de negocio, desde el registro de pedidos hasta la entrega."
+      ],
+      [
+        "Automatización e integraciones",
+        "Conectamos herramientas mediante APIs y automatizamos traspasos de información y tareas repetitivas."
+      ],
+      [
+        "Dashboards y datos",
+        "Diseñamos tableros que reúnen inventario, pedidos o incidencias para que cada responsable sepa dónde actuar."
+      ],
+      [
+        "Experiencias web",
+        "Sitios profesionales, catálogos y landing pages con un recorrido claro desde la primera visita hasta la consulta."
+      ],
+      [
+        "Consultoría tecnológica",
+        "Revisamos tus herramientas y restricciones para decidir qué integrar, qué desarrollar y por dónde empezar."
+      ]
+    ],
+    "solHeading": "¿Dónde se detiene",
+    "solHeadingHighlight": "tu operación?",
+    "solutions": [
+      [
+        "La misma captura, dos veces.",
+        "Una orden se registra una sola vez. Ventas, almacén y administración trabajan con la misma referencia."
+      ],
+      [
+        "Inventario que vive en varias hojas.",
+        "Un registro compartido de entradas, salidas y responsables ayuda a localizar diferencias antes de comprometer una entrega."
+      ],
+      [
+        "Cotizaciones sin seguimiento.",
+        "Un flujo de atención asigna cada solicitud y muestra qué cliente espera respuesta y cuál es el siguiente paso."
+      ]
+    ],
+    "work": "Por dentro de",
+    "workHighlight": "los proyectos.",
+    "method": "Del proceso",
+    "methodHighlight": "al sistema.",
+    "about": "Somos una práctica independiente en Chihuahua. Trabajas directamente con el ingeniero responsable, desde la primera conversación hasta la revisión de lo entregado. Inglés avanzado (iTEP Academic Plus).",
+    "steps": [
+      [
+        "Descubrimiento",
+        "Seguimos un caso real de principio a fin para entender dónde se pierde tiempo."
+      ],
+      [
+        "Arquitectura",
+        "Definimos datos, integraciones y alcance de la primera entrega."
+      ],
+      [
+        "Diseño de interfaz",
+        "Validamos el recorrido con las personas que usarán el sistema."
+      ],
+      [
+        "Desarrollo",
+        "Implementamos por módulos y revisamos avances contigo."
+      ],
+      [
+        "Pruebas y validación",
+        "Contrastamos cada flujo con los escenarios acordados."
+      ],
+      [
+        "Despliegue y soporte",
+        "Preparamos la puesta en marcha, la documentación y el seguimiento."
+      ]
+    ],
+    "flow": [
+      "Entrada",
+      "Proceso",
+      "Salida"
+    ],
+    "caseDetails": "Detalles del proyecto",
+    "studioLocation": "Chihuahua, México",
+    "statement": "Software a medida para tu operación.",
+    "practice": "Estudio independiente de ingeniería",
+    "heroLead": "Software a medida.",
+    "heroAccent": "Para tu operación."
   }
 }
