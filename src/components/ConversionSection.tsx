@@ -70,7 +70,12 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
     setStatus('submitting');
     try {
       const formData = new URLSearchParams();
+      const service = e.currentTarget.querySelector<HTMLSelectElement>('#contact-service');
+      const label = service?.selectedOptions[0]?.textContent || values.service;
+      const name = values.name.trim().replace(/\s+/g, ' ').slice(0, 100);
+      const reference = crypto.getRandomValues(new Uint32Array(1))[0].toString(16).toUpperCase();
       formData.append('form-name', 'contact');
+      formData.append('subject', `BAZA | ${name} | ${label} | ${reference}`);
       formData.append('bot-field', values.botField);
       formData.append('name', values.name.trim());
       formData.append('email', values.email.trim());
@@ -192,6 +197,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
               className="rounded-2xl border border-line bg-[var(--dark)] p-6 shadow-card sm:p-9"
             >
               <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="subject" value="BAZA | %{submissionId}" />
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="bot-field">
                   {t('contact.form.honeypotLabel')}
@@ -429,20 +435,12 @@ export function FooterSection({
               </a>
             </li>
             <li>
-              <button
-                type="button"
-                onClick={onOpenPrivacy}
-                className="hover:text-ink"
-              >
+              <button type="button" onClick={onOpenPrivacy} className="hover:text-ink">
                 {t('footer.privacyLink')}
               </button>
             </li>
             <li>
-              <button
-                type="button"
-                onClick={onOpenCookies}
-                className="hover:text-ink"
-              >
+              <button type="button" onClick={onOpenCookies} className="hover:text-ink">
                 {t('footer.cookiesLink')}
               </button>
             </li>
@@ -477,7 +475,8 @@ export function CookieBanner({
         {t('cookieBanner.textPrefix')}{' '}
         <button type="button" onClick={onOpenPrivacy}>
           {t('cookieBanner.privacyLink')}
-        </button>.
+        </button>
+        .
       </p>
       <div>
         <button type="button" onClick={onAccept}>
@@ -524,7 +523,12 @@ export function PrivacyModal({ isOpen, onClose }: { isOpen: boolean; onClose: ()
             <CloseIcon className="h-5 w-5" />
           </button>
         </header>
-        <div className="privacy-body" tabIndex={0} role="region" aria-labelledby="privacy-modal-title">
+        <div
+          className="privacy-body"
+          tabIndex={0}
+          role="region"
+          aria-labelledby="privacy-modal-title"
+        >
           <div className="privacy-contact">
             <div>
               <strong>{t('privacyModal.controllerLabel')}</strong>
