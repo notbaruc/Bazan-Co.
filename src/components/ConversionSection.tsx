@@ -1,5 +1,6 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Brand } from './Navbar';
 import { trackEvent } from '../utils/analytics';
 import {
   ArrowRightIcon,
@@ -58,7 +59,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (values.botField) return;
+    if (values.botField || status === 'submitting') return;
 
     const validationErrors = validate();
     setErrors(validationErrors);
@@ -76,17 +77,13 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
       formData.append('service', values.service);
       formData.append('message', values.message.trim());
 
-      const response = await fetch('/', {
+      const response = await fetch(e.currentTarget.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString(),
       });
 
-      if (
-        response.ok ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1'
-      ) {
+      if (response.ok) {
         trackEvent('form_submit', {
           service: values.service,
           language: i18n.language,
@@ -97,15 +94,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
         setStatus('error');
       }
     } catch {
-      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-        trackEvent('form_submit', {
-          service: values.service,
-          language: i18n.language,
-        });
-        setStatus('success');
-      } else {
-        setStatus('error');
-      }
+      setStatus('error');
     }
   };
 
@@ -117,19 +106,15 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
     >
       <div className="mx-auto max-w-container px-6">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div data-reveal className="lg:col-span-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-accent/70" aria-hidden="true" />
               <span className="font-mono text-xs font-medium uppercase tracking-widest text-accent sm:text-sm">
                 {t('contact.eyebrow')}
               </span>
             </div>
-            <h2
-              id="contacto-heading"
-              className="font-serif text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-ink sm:text-5xl"
-            >
-              {t('contact.headingPart1')}{' '}
-              <em className="italic text-accent">{t('contact.headingHighlight')}</em>
+            <h2 id="contacto-heading">
+              {t('contact.headingPart1')} <span>{t('contact.headingHighlight')}</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink-secondary">
               {t('contact.subtitle')}
@@ -146,7 +131,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                     language: i18n.language,
                   })
                 }
-                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-whatsapp/50"
+                className="flex items-start gap-4 rounded-2xl border border-line bg-[var(--dark)] p-4 transition-colors hover:border-whatsapp/50"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp">
                   <WhatsAppIcon className="h-5 w-5" />
@@ -163,7 +148,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
 
               <a
                 href={`mailto:${t('contact.channels.emailAddress')}`}
-                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent/50"
+                className="flex items-start gap-4 rounded-2xl border border-line bg-[var(--dark)] p-4 transition-colors hover:border-accent/50"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <MailIcon className="h-5 w-5" />
@@ -178,7 +163,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-4">
+              <div className="flex items-start gap-4 rounded-2xl border border-line bg-[var(--dark)] p-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <MapPinIcon className="h-5 w-5" />
                 </span>
@@ -196,13 +181,15 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
 
           <div className="lg:col-span-7">
             <form
+              data-reveal
               name="contact"
               method="POST"
+              action="/"
               data-netlify="true"
               netlify-honeypot="bot-field"
               noValidate
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-9"
+              className="rounded-2xl border border-line bg-[var(--dark)] p-6 shadow-card sm:p-9"
             >
               <input type="hidden" name="form-name" value="contact" />
               <div className="sr-only" aria-hidden="true">
@@ -260,7 +247,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                         }}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'error-name' : undefined}
-                        className="mt-2 w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
+                        className="mt-2 w-full rounded-xl border border-line-strong bg-neutral-800 px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
                       />
                       {errors.name && (
                         <p id="error-name" role="alert" className="mt-1.5 text-xs text-danger">
@@ -287,7 +274,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                         }}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'error-email' : undefined}
-                        className="mt-2 w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
+                        className="mt-2 w-full rounded-xl border border-line-strong bg-neutral-800 px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
                       />
                       {errors.email && (
                         <p id="error-email" role="alert" className="mt-1.5 text-xs text-danger">
@@ -313,14 +300,14 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                       }}
                       aria-invalid={Boolean(errors.service)}
                       aria-describedby={errors.service ? 'error-service' : undefined}
-                      className="mt-2 w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-sm text-ink focus:border-accent"
+                      className="mt-2 w-full rounded-xl border border-line-strong bg-neutral-800 px-4 py-3 text-sm text-ink focus:border-accent"
                     >
                       <option value="" disabled>
                         {t('contact.form.servicePlaceholder')}
                       </option>
-                      <option value="diseno-web">{t('contact.form.services.webDesign')}</option>
-                      <option value="seo">{t('contact.form.services.seo')}</option>
-                      <option value="landing-page">{t('contact.form.services.landing')}</option>
+                      <option value="software">{t('contact.form.services.webDesign')}</option>
+                      <option value="automatizacion">{t('contact.form.services.seo')}</option>
+                      <option value="web">{t('contact.form.services.landing')}</option>
                       <option value="otro">{t('contact.form.services.other')}</option>
                     </select>
                     {errors.service && (
@@ -348,7 +335,7 @@ export function ContactSection({ onOpenPrivacy }: { onOpenPrivacy: () => void })
                       }}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'error-message' : undefined}
-                      className="mt-2 w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
+                      className="mt-2 w-full rounded-xl border border-line-strong bg-neutral-800 px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
                     />
                     {errors.message && (
                       <p id="error-message" role="alert" className="mt-1.5 text-xs text-danger">
@@ -412,20 +399,10 @@ export function FooterSection({
   return (
     <footer className="border-t border-line bg-surface py-12">
       <div className="mx-auto flex max-w-container flex-col items-center justify-between gap-6 px-6 md:flex-row">
-        <a href="#hero" className="inline-flex items-center gap-2.5">
-          <span
-            className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-accent-hi to-accent-lo font-body text-xs font-extrabold text-ink-inverse"
-            aria-hidden="true"
-          >
-            B
-          </span>
-          <span className="font-body text-base font-semibold text-ink">
-            Bazan <span className="text-accent">&amp;</span> Co.
-          </span>
-        </a>
+        <Brand />
 
         <nav aria-label={t('footer.navAria')}>
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-secondary">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white">
             <li>
               <a href="#servicios" className="hover:text-ink">
                 {t('nav.items.servicios')}
@@ -442,8 +419,8 @@ export function FooterSection({
               </a>
             </li>
             <li>
-              <a href="#faq" className="hover:text-ink">
-                {t('nav.items.faq')}
+              <a href="#problema" className="hover:text-ink">
+                {t('nav.items.problema')}
               </a>
             </li>
             <li>
@@ -455,7 +432,7 @@ export function FooterSection({
               <button
                 type="button"
                 onClick={onOpenPrivacy}
-                className="text-ink-secondary hover:text-ink"
+                className="hover:text-ink"
               >
                 {t('footer.privacyLink')}
               </button>
@@ -464,7 +441,7 @@ export function FooterSection({
               <button
                 type="button"
                 onClick={onOpenCookies}
-                className="text-ink-secondary hover:text-ink"
+                className="hover:text-ink"
               >
                 {t('footer.cookiesLink')}
               </button>
@@ -472,31 +449,9 @@ export function FooterSection({
           </ul>
         </nav>
 
-        <p className="text-xs text-ink-muted">{t('footer.copyright')}</p>
+        <p className="text-xs text-white">{t('footer.copyright')}</p>
       </div>
     </footer>
-  );
-}
-
-export function WhatsAppFab() {
-  const { t, i18n } = useTranslation();
-
-  return (
-    <a
-      href={t('whatsapp.url')}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={t('whatsapp.fabAria')}
-      onClick={() =>
-        trackEvent('whatsapp_click', {
-          location: 'floating_button',
-          language: i18n.language,
-        })
-      }
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-ink-inverse shadow-lg transition-transform duration-200 hover:scale-105"
-    >
-      <WhatsAppIcon className="h-7 w-7" />
-    </a>
   );
 }
 
@@ -516,34 +471,19 @@ export function CookieBanner({
   if (!visible) return null;
 
   return (
-    <aside
-      aria-label={t('cookieBanner.ariaLabel')}
-      className="fixed bottom-4 left-4 right-20 z-50 max-w-md rounded-2xl border border-line-strong bg-surface/95 p-4 shadow-card backdrop-blur-md sm:left-6 sm:right-auto"
-    >
-      <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
+    <aside aria-label={t('cookieBanner.ariaLabel')} className="cookie-note">
+      <h2>{t('cookieBanner.title')}</h2>
+      <p>
         {t('cookieBanner.textPrefix')}{' '}
-        <button
-          type="button"
-          onClick={onOpenPrivacy}
-          className="font-semibold text-accent-hi underline underline-offset-2 hover:text-accent"
-        >
+        <button type="button" onClick={onOpenPrivacy}>
           {t('cookieBanner.privacyLink')}
-        </button>
-        .
+        </button>.
       </p>
-      <div className="mt-3.5 flex items-center gap-2.5">
-        <button
-          type="button"
-          onClick={onAccept}
-          className="btn-gold-primary flex-1 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-ink-inverse"
-        >
+      <div>
+        <button type="button" onClick={onAccept}>
           {t('cookieBanner.accept')}
         </button>
-        <button
-          type="button"
-          onClick={onReject}
-          className="flex-1 rounded-full border border-line-strong bg-elevated/60 px-4 py-2 text-xs font-medium text-ink hover:border-accent/40"
-        >
+        <button type="button" onClick={onReject}>
           {t('cookieBanner.reject')}
         </button>
       </div>
@@ -554,76 +494,57 @@ export function CookieBanner({
 export function PrivacyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { t } = useTranslation();
 
+  const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
+    const dialog = ref.current;
+    if (!isOpen || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [isOpen]);
   if (!isOpen) return null;
-
+  const emailLink = <a href="mailto:bbazasoftware@gmail.com">bbazasoftware@gmail.com</a>;
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={ref}
+      onClose={onClose}
       aria-labelledby="privacy-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4 backdrop-blur-sm"
+      className="privacy-dialog"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) e.currentTarget.close();
       }}
     >
-      <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line-strong bg-surface p-6 shadow-card sm:p-8">
-        <div className="flex items-center justify-between border-b border-line pb-4">
-          <h2 id="privacy-modal-title" className="font-serif text-2xl font-normal text-ink">
-            {t('privacyModal.title')}
-          </h2>
+      <div className="privacy-paper">
+        <header>
+          <h2 id="privacy-modal-title">{t('privacyModal.title')}</h2>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => ref.current?.close()}
             aria-label={t('privacyModal.closeAria')}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong text-ink-secondary hover:text-ink"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
-        </div>
-
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-ink-secondary">
-          <p>
-            <strong className="text-ink">{t('privacyModal.controllerLabel')}</strong>{' '}
-            {t('privacyModal.controllerText')}{' '}
-            <a href="mailto:contacto@bazanco.com" className="text-accent-hi underline">
-              contacto@bazanco.com
-            </a>
-            ).{' '}
-            <span className="font-mono text-xs text-accent-hi">
-              {t('privacyModal.pendingLegal')}
-            </span>
-          </p>
-          <p>
-            <strong className="text-ink">{t('privacyModal.section1Title')}</strong>{' '}
-            {t('privacyModal.section1Text')}
-          </p>
-          <p>
-            <strong className="text-ink">{t('privacyModal.section2Title')}</strong>{' '}
-            {t('privacyModal.section2Text')}
-          </p>
-          <p>
-            <strong className="text-ink">{t('privacyModal.section3Title')}</strong>{' '}
-            {t('privacyModal.section3Text')}
-          </p>
-          <p>
-            <strong className="text-ink">{t('privacyModal.section4Title')}</strong>{' '}
-            {t('privacyModal.section4Text')}{' '}
-            <a href="mailto:contacto@bazanco.com" className="text-accent-hi underline">
-              contacto@bazanco.com
-            </a>
-            .
-          </p>
+        </header>
+        <div className="privacy-body" tabIndex={0} role="region" aria-labelledby="privacy-modal-title">
+          <div className="privacy-contact">
+            <div>
+              <strong>{t('privacyModal.controllerLabel')}</strong>
+              <p>{t('privacyModal.controllerText')}</p>
+            </div>
+            {emailLink}
+          </div>
+          <ol>
+            {[1, 2, 3, 4].map((number) => (
+              <li key={number}>
+                <h3>{t(`privacyModal.section${number}Title`)}</h3>
+                <p>
+                  {t(`privacyModal.section${number}Text`)}
+                  {number === 4 && <> {emailLink}.</>}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

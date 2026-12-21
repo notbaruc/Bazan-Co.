@@ -45,36 +45,14 @@ if (!existsSync(enDir)) {
   mkdirSync(enDir, { recursive: true });
 }
 const enHtml = renderApp('en');
+const localeMeta = (lang) =>
+  JSON.parse(readFileSync(resolve('src/i18n/locales', lang + '.json'), 'utf8')).meta;
+const esMeta = localeMeta('es');
+const enMeta = localeMeta('en');
 const finalEnHtml = templateHtml
   .replace('<html lang="es">', '<html lang="en">')
-  .replace(
-    '<title>Bazan &amp; Co. — Ingeniería Web Premium | Desarrollo, SEO Técnico &amp; Landing Pages</title>',
-    '<title>Bazan &amp; Co. — Premium Web Engineering | Custom Development, Technical SEO &amp; High-Converting Landing Pages</title>'
-  )
-  .replace(
-    'content="Bazan &amp; Co. es una firma de ingeniería web en Chihuahua, México (servicio remoto global). Diseñamos sitios rápidos (<2s), bilingües y orientados a la conversión para negocios locales y PYMEs."',
-    'content="Bazan &amp; Co. is a software and web engineering firm in Chihuahua, Mexico (serving clients globally). We build fast (<2s), bilingual, conversion-driven websites for SMBs."'
-  )
-  .replace(
-    'content="Bazan &amp; Co. — No construimos páginas web. Diseñamos máquinas de conversión."',
-    'content="Bazan &amp; Co. — We don\'t just build websites. We engineer conversion machines."'
-  )
-  .replace(
-    'content="Firma de ingeniería web en Chihuahua, México. Diseño web premium, SEO técnico y landing pages de alta conversión con carga menor a 2 segundos."',
-    'content="Software and web engineering firm in Chihuahua, Mexico. Premium web design, technical SEO, and high-converting landing pages with sub-2s load times."'
-  )
-  .replace(
-    'content="Bazan &amp; Co. — Ingeniería Web Premium | Desarrollo, SEO &amp; Landing Pages"',
-    'content="Bazan &amp; Co. — Premium Web Engineering | Development, SEO &amp; Landing Pages"'
-  )
-  .replace(
-    'content="Diseño web premium, SEO técnico y landing pages de alta conversión para negocios locales y PYMEs."',
-    'content="Premium web design, technical SEO, and high-converting landing pages for growing businesses and SMBs."'
-  )
-  .replace(
-    '"description": "Firma de ingeniería web en Chihuahua, México con servicio remoto global: diseño web premium, SEO técnico y landing pages de alta conversión para negocios locales y PYMEs."',
-    '"description": "Software and web engineering firm in Chihuahua, Mexico serving clients globally: premium web design, technical SEO, and high-converting landing pages for SMBs."'
-  )
+  .replaceAll(esMeta.title, enMeta.title)
+  .replaceAll(esMeta.description, enMeta.description)
   .replace(
     '<link rel="canonical" href="https://bazanconsultoria.netlify.app/" />',
     '<link rel="canonical" href="https://bazanconsultoria.netlify.app/en/" />'

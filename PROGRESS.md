@@ -104,3 +104,52 @@ Antes de implementar la Fase 3, se documenta el costo técnico de cada efecto y 
 - Calculadora interactiva de ROI / cotizador preliminar con envío directo a WhatsApp.
 - Integración directa con Calendly / Cal.com embebido bajo demanda tras clic en CTA.
 - Generación dinámica de imágenes Open Graph por sección o caso de estudio.
+
+
+## Rediseño de ingeniería de software · diciembre de 2026
+
+Seleccionamos el plano axonométrico entre tres direcciones exploradas (plano de sistemas, interfaz de operaciones y publicación editorial). El plano explica la relación entre interfaz, lógica y datos. React, Vite, TypeScript, i18next y Netlify Forms siguen siendo la base del sitio. Cero dependencias nuevas en el proyecto.
+
+### Evidencia del build final
+
+- `npm.cmd run build` completó el prerender de las rutas española e inglesa. `npm.cmd run lint`, `npm.cmd run typecheck` y `git diff --check` terminaron sin errores.
+- Servidor de producción local con `npm.cmd run preview -- --host 127.0.0.1`. Para desarrollo, `npm.cmd run dev`.
+- `npx.cmd --yes lighthouse http://127.0.0.1:4173/ --quiet --output=json --output-path=./lighthouse-mobile.json '--chrome-flags=--headless=new --disable-gpu'` registró rendimiento 96, accesibilidad 100, buenas prácticas 100 y SEO 100. LCP 607 ms y CLS 0.
+- El mismo comando para `/en/` con salida `lighthouse-en.json` registró 99, 100, 100 y 100 respectivamente. LCP 606 ms y CLS 0.
+- Chrome local con Puppeteer verificó navegación móvil, cuatro campos inválidos, rechazo de cookies, foco al cerrar el aviso con Escape, cambio a inglés, canonical y movimiento reducido. Se interceptó el POST del formulario y se probaron las respuestas 503 y 200. La entrega real en Netlify queda pendiente. Las capturas de 390, 768, 1440 y 1920 px muestran la portada después de cerrar el banner. Sin desbordamiento horizontal en estas cuatro pruebas.
+- INP de campo pendiente de tráfico real. Las mediciones Lighthouse corresponden al build final, sin registro independiente de cada fase intermedia.
+- Métricas comerciales y testimonios de Soldaduras y Equipos, RIES Chihuahua y GECH: [PENDIENTE USUARIO]. Los casos publicados describen entregables observables.
+
+### Movimiento del hero y recorrido bilingüe
+
+- Las capas exteriores se separan al bajar y vuelven al subir. Soluciones, método y contacto reutilizan las entradas. Se retiró el botón flotante por instrucción del usuario y se conservó WhatsApp en Contacto.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` y `git diff --check` sin errores. Vista previa existente de `npm.cmd run preview` en el puerto 4173, build index-T-k1CgsJ.js.
+- Chrome con Puppeteer mediante `node`, ES y EN a 390, 768, 1440 y 1920 px. Se comprobó ida y vuelta, límites de capas, movimiento reducido, desplegables con teclado, salto a Contacto y enlace prellenado con clic interceptado. Sin desbordamiento horizontal.
+- `npx.cmd lighthouse http://127.0.0.1:4173/ '--chrome-flags=--headless=new --disable-gpu' --quiet --output=json --output-path=./dist/lh-es1.json` dio 99/100/100/100, LCP 1007 ms y CLS 0. Mismo comando con /en/ y lh-en1.json dio 99/100/100/100, LCP 1034 ms y CLS 0. Una medición móvil por idioma del build corregido. INP de campo pendiente.
+
+### Paleta oscura y separación de capas
+- Build index-DrPJm6JC.js. npm.cmd run lint, npm.cmd run typecheck, npm.cmd run build y git diff --check sin errores.
+- Chrome con Puppeteer mediante node en / y /en/ a 390, 768, 1440 y 1920 px. Separación adicional medida de 62, 63, 119 y 130 px respectivamente. Se verificaron márgenes dentro del SVG y bajo la barra fija al abrir, regreso al inicio, movimiento reducido, teclado y contacto.
+- Vista previa activa. npx.cmd lighthouse http://127.0.0.1:4173/ '--chrome-flags=--headless=new --disable-gpu' --quiet --output=json --output-path=./dist/lh-es1.json y repeticiones numeradas para ambas rutas. Rendimiento ES 83, 87, 99, 95, 97 (mediana 95, dos pruebas por debajo del objetivo). LCP en ms 809, 805, 1048, 1048, 1023. EN 99, 99, 98 (mediana 99). LCP en ms 1074, 1085, 1049. Accesibilidad, buenas prácticas y SEO 100, CLS 0 en todas. INP de campo pendiente.
+
+### Portafolio · Control de nómina semanal
+
+- Caso anónimo en segunda posición. Lámina semántica en HTML y CSS con datos ficticios. Sin dependencias, capturas operativas ni archivos de nómina. [PENDIENTE USUARIO] Autorización para divulgar el caso antes de publicar, métricas y testimonios.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` y `git diff --check` sin errores. Prerender ES y EN, index-BZD8P5VX.js. Servidor con `npm.cmd run preview -- --host 127.0.0.1`.
+- `npx.cmd --offline lighthouse $url '--chrome-flags=--headless=new --disable-gpu' --quiet --output=json "--output-path=$file"` en http://127.0.0.1:4173/ y /en/. Informes lh-es.json, lh-es2.json, lh-es3.json y lh-en.json en la carpeta de capturas. Rendimiento móvil ES 94, 97, 99 (mediana 97, primera corrida bajo el objetivo), LCP 1060, 1099, 1063 ms. EN 98 y LCP 1219 ms. Accesibilidad, buenas prácticas y SEO 100, CLS 0 en todas.
+- `node` con Puppeteer y Chrome en 5176, sin desbordamiento horizontal a 320, 390, 701, 768 y 1440 px en ambos idiomas. En 4173 se comprobaron las cuatro URL, movimiento reducido, detalles y contacto por teclado y project_click con consentimiento y sin él, con tráfico externo bloqueado.
+- `node` con PerformanceObserver de eventos a 390 px en 4173. Al abrir, cerrar y seguir el CTA con emulación táctil, máximos de 112 ms ES y 64 ms EN. Con teclado se observó un máximo inicial de 512 ms. Al aislar Tab con pausa de 350 ms antes de Enter, Chrome sin interfaz registró 384 ms con 1.9 ms de procesamiento y foco visible en la captura previa a Enter. No se puede confirmar INP < 200 ms sin datos de campo.
+
+### Etapa 2 · Simulación de nómina semanal
+
+Simulación guiada en memoria con registros ficticios A, B y C. Una corrección de bono deja A pendiente de recálculo, B sigue disponible y C se conserva. Sin importes, persistencia, conexión a Drive ni envío de datos del simulador. El enlace a Contacto conserva project_click. La interfaz es una representación del flujo y no ejecuta el motor de Python.
+
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` y `git diff --check` sin errores. Build index-pEQqocNy.js. Vite midió 1.60 kB de JS gzip y 0.82 kB de CSS gzip en los archivos diferidos PayrollDemo.
+- `node` con Puppeteer en Chrome sobre `npm.cmd run preview -- --host 127.0.0.1` en 4173. ES y EN a 320, 390, 768 y 1440 px. Comprobados estados, reinicio, Escape, retorno del foco, reapertura y salto a Contacto con movimiento reducido. La altura del diálogo se mantuvo estable en los pasos de cada prueba. Resource Timing registró cero archivos PayrollDemo antes de abrir, dos al abrir y ninguna petición adicional durante los pasos.
+- `node` con Puppeteer y PerformanceObserver en Chrome con emulación táctil de 390 px. Duración máxima de eventos observada al abrir, avanzar y cerrar de 64 ms ES y 64 ms EN. INP de campo pendiente.
+- `npx.cmd --offline lighthouse $url '--chrome-flags=--headless=new --disable-gpu' --quiet --output=json "--output-path=$file"`, rutas http://127.0.0.1:4173/ y /en/. Antes de diferir el renderizado del portafolio, el build index-DZj0Jj4a.js dio rendimiento ES 94, 78, 96 y EN 99. LCP ES 1086, 868, 1060 ms y EN 1055 ms. Informes pay-lh-*.json. Tras medir con Puppeteer la altura del contenido del portafolio se aplicó content-visibility con reserva de espacio como en Contacto. Anclas a Portafolio, Método y Contacto verificadas a 390, 768 y 1440 px. Informes finales final-lh-*.json. Rendimiento móvil ES 99, 99 y 95 (mediana 99), LCP 965, 963 y 800 ms. EN 99, LCP 914 ms. Accesibilidad, buenas prácticas y SEO 100, CLS 0 en todas las corridas.
+
+### Cookies y Netlify Forms
+- Detección habilitada y verificada en bazanconsultoria. Sin despliegue. El HTML estático prerenderizado contiene una definición contact por idioma. Sin referencias a Google Forms en el rediseño. Pendiente verificar recepción en Netlify tras un despliegue autorizado.
+- npm.cmd run lint, npm.cmd run typecheck, npm.cmd run build y git diff --check sin errores. node con Puppeteer en ES y EN comprobó aviso, preferencias, bloqueo de analítica antes del permiso, validación y POST interceptado (503, desconexión y 200). Sin envío externo.
+- npm.cmd run preview -- --host 127.0.0.1 --port 4186 y npx.cmd --offline lighthouse $url '--chrome-flags=--headless=new --disable-gpu' --quiet --output=json "--output-path=$file" sobre http://127.0.0.1:4186/ y /en/ (cookie-es.json y cookie-en.json). Rendimiento móvil ES 98 y EN 97. LCP 761 y 758 ms. CLS < 0.00001 y accesibilidad, buenas prácticas y SEO 100 en ambas rutas. INP de campo pendiente.

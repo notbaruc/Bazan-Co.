@@ -23,8 +23,13 @@ export function hasAnalyticsConsent(): boolean {
   }
 }
 
+export function setAnalyticsEnabled(enabled: boolean) {
+  Object.assign(window, { ['ga-disable-' + GA_MEASUREMENT_ID]: !enabled });
+}
+
 export function initGoogleAnalytics(): void {
   if (typeof window === 'undefined' || !GA_MEASUREMENT_ID) return;
+  setAnalyticsEnabled(true);
   if (window.__gaInitialized) return;
 
   window.__gaInitialized = true;
@@ -54,7 +59,8 @@ export function trackEvent(
 ): void {
   if (typeof window === 'undefined') return;
 
-  if (hasAnalyticsConsent() && !window.__gaInitialized) {
+  if (!hasAnalyticsConsent()) return;
+  if (!window.__gaInitialized) {
     initGoogleAnalytics();
   }
 

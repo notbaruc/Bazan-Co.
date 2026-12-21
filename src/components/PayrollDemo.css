@@ -1,0 +1,124 @@
+html:has(.pay-demo[open]) {
+  overflow: hidden;
+}
+.pay-demo::backdrop {
+  background: rgb(19 14 11 / 78%);
+}
+.pay-demo {
+  margin: auto;
+  width: min(34rem, 94vw);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 5vw, 36px);
+  background: #fffaf1;
+  color: #30241c;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pay-top,
+.pay-demo h2,
+.pay-actions,
+.pay-demo dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.pay-top {
+  color: #665345;
+  font: 12px/1.5 var(--font-mono);
+}
+.pay-top button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #c1b6aa;
+  font: 24px var(--font-body);
+}
+.pay-demo h2 {
+  font: 400 clamp(min(10vw, 34px), 7vw, 52px)/1.05 var(--font-serif);
+  letter-spacing: -0.025em;
+  margin-top: 10px;
+}
+.pay-progress {
+  display: flex;
+  gap: 5px;
+  margin: 20px 0;
+}
+.pay-progress i {
+  flex: 1;
+  height: 3px;
+  background: #ded5ca;
+}
+.pay-progress i[data-active='true'] {
+  background: var(--orange);
+}
+#pay-note {
+  min-height: 4.5em;
+}
+.pay-demo dl {
+  margin-block: 18px 24px;
+  border-block: 1px solid #756455;
+}
+.pay-demo dl div {
+  padding: 15px 10px;
+}
+.pay-demo dl div + div {
+  border-top: 1px solid #d6c9ba;
+}
+.pay-demo dt {
+  white-space: nowrap;
+}
+.pay-demo dd {
+  font-weight: 600;
+  text-align: right;
+}
+.pay-demo [data-status='changed'],
+.pay-demo [data-status='outdated'] {
+  box-shadow: inset 3px 0 var(--orange);
+  background: #ffe5d6;
+}
+.pay-demo [data-status='paid'] {
+  color: #68594c;
+}
+.pay-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 18px;
+}
+.pay-actions button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.pay-actions .primary {
+  padding: 10px 18px;
+  gap: 10px;
+}
+.pay-demo a {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pay-demo a:hover,
+.pay-actions button:not(.primary):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 450px) {
+  .pay-demo {
+    font-size: 14px;
+  }
+  #pay-note {
+    min-height: 6em;
+  }
+  .pay-actions {
+    column-gap: 10px;
+  }
+  .pay-actions .primary {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+}

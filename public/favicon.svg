@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="BAZA.">
+  <rect width="16" height="16" rx="2" fill="#101010"/>
+  <path fill="#fff" fill-rule="evenodd" d="M2 3h5c1.8 0 2.85 1 2.85 2.55 0 1.1-.5 1.88-1.45 2.25C9.48 8.14 10 8.95 10 10.2 10 12 8.85 13 6.9 13H2ZM5 5v2h1.2c1.45 0 1.45-2 0-2ZM5 9v2h1.35c1.5 0 1.5-2 0-2Z"/>
+  <rect x="11" y="10" width="3" height="3" fill="#FF5024"/>
+</svg>
